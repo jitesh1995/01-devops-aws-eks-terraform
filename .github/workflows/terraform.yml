@@ -13,7 +13,7 @@ jobs:
 
       # Only check formatting & syntax; no AWS creds needed
       - name: Terraform Format
-        run: terraform fmt -check
+        run: terraform fmt -check -recursive
 
       - name: Terraform Init (no backend)
         run: terraform init -backend=false -upgrade
