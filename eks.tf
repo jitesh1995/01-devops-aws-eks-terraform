@@ -6,6 +6,9 @@ module "eks" {
   cluster_name    = var.cluster_name
   cluster_version = "1.30"
 
-  vpc_id     = aws_vpc.main.id
-  subnet_ids = [for s in aws_subnet.public : s.id]
+  # Worker nodes (and the control plane's network interfaces) go in the private
+  # subnets; they reach the internet through the NAT gateway, not directly.
+  # Managed node groups and IRSA are added in Milestone 2 (see ROADMAP.md).
+  vpc_id     = module.network.vpc_id
+  subnet_ids = module.network.private_subnet_ids
 }

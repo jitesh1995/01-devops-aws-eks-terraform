@@ -1,7 +1,24 @@
 output "vpc_id" {
-  value = aws_vpc.main.id
+  description = "ID of the VPC"
+  value       = module.network.vpc_id
+}
+
+output "azs" {
+  description = "Availability zones in use"
+  value       = module.network.azs
 }
 
 output "public_subnet_ids" {
-  value = [for s in aws_subnet.public : s.id]
+  description = "Public subnet IDs, one per AZ"
+  value       = module.network.public_subnet_ids
+}
+
+output "private_subnet_ids" {
+  description = "Private subnet IDs, one per AZ"
+  value       = module.network.private_subnet_ids
+}
+
+output "nat_public_ips" {
+  description = "Egress IPs of the NAT gateway(s)"
+  value       = module.network.nat_public_ips
 }
